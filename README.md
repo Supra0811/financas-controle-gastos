@@ -1,5 +1,7 @@
 # Finanças — Controle de Gastos
 
+**Site publicado:** https://financas-supra.web.app
+
 Aplicação web para controle de gastos pessoais: **teto mensal**, registro de despesas com datas, visualização por dia/categoria e histórico mensal. Interface em **português (pt-BR)**, modo escuro como padrão (Data-Driven) e foco em acessibilidade.
 
 ## Features
