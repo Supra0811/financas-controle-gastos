@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Tokens do design system (DESIGN.md — Opção 3 Data-Driven) */
+@theme {
+  /* Cores principais (60-30-10) */
+  --color-bg: #18181B;
+  --color-surface: #27272A;
+  --color-surface-hover: #3F3F46;
+  --color-accent: #F6E05E;
+  --color-accent-hover: #FDE047;
+  --color-accent-text: #18181B;
+
+  /* Texto */
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+  --color-text-muted: #71717A;
+  --color-text-on-accent: #18181B;
+
+  /* Status (sempre com ícone + texto, nunca usadas como série de gráfico) */
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-error: #F87171;
+  --color-info: #93C5FD;
+
+  /* Série de gráfico — validada com scripts/validate_palette.js (dark: ok) */
+  --color-chart: #D97706;
+
+  /* Fonte */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Quebras */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+}
+
+html { scroll-behavior: smooth; }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100%;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #3F3F46; border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: #52525B; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  input:-webkit-autofill,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    box-shadow: 0 0 0 30px var(--color-surface) inset;
+    -webkit-text-fill-color: var(--color-text-primary);
+  }
+}
